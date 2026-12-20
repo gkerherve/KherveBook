@@ -92,3 +92,15 @@ def test_distinct_faults_are_each_reported_up_to_the_cap(monkeypatch):
         assert len(shown) == app._MAX_DIALOGS
     finally:
         sys.excepthook = before
+
+
+def test_startup_file_picks_argument_then_recent(tmp_path):
+    from khervebook.app import startup_file
+    a, b = tmp_path / "a.kbook", tmp_path / "b.kbook"
+    a.write_text("{}")
+    b.write_text("{}")
+    gone = str(tmp_path / "gone.kbook")
+    assert startup_file([str(b)], [str(a)]) == str(b)
+    assert startup_file(["--recent"], [gone, str(a)]) == str(a)
+    assert startup_file([], [str(a)]) is None
+    assert startup_file(["--recent"], [gone]) is None

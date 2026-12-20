@@ -19,13 +19,27 @@ KhervePDF, KherveDOC, KhervePlot, KherveDraw).
 - **Packaging** (Windows): PyInstaller **one-folder** build via
   `packaging/KherveBook.spec` → `pyinstaller packaging/KherveBook.spec
   --noconfirm`, producing `dist/KherveBook/KherveBook.exe` beside its
-  runtime folder. The exe icon is `packaging/khervebook.ico`, generated
-  from the in-app mark by `python packaging/make_icon.py` (re-run after
-  editing `icons.py`). Then `python packaging/build_installer.py` wraps
+  runtime folder. The exe icon is `packaging/khervebook.ico`. Then `python packaging/build_installer.py` wraps
   that folder into two `dist/` artifacts: a per-user NSIS installer
   `KherveBook-Setup-<ver>.exe` (needs `makensis`; from
   `packaging/installer.nsi`) and a copy-and-run `KherveBook-<ver>-
   portable.zip`. `dist/`, `build/` are gitignored.
+- **App icon** (Kherve family style, like kSheet / kSlide / kCAD: a
+  steel-grey solid — an open notebook with blue code line, bar chart
+  and bookmark — on kBook's slate-grey tile, "kBook" in bold white):
+  `khervebook/app_icon.png`, drawn from a real Manifold solid by
+  `packaging/draw_icon.py` (needs manifold3d — KherveCAD's .venv has
+  it). `python packaging/make_icon.py` then writes `khervebook.ico`,
+  `khervebook.icns` and `packaging/icons/khervebook_<16…1024>.png`
+  from it. `icons.app_icon()` (window, Dock / taskbar via
+  `app.setWindowIcon`, About box) scales the same picture; the old
+  vector wordmark (`_paint_kbook_vector`) is only the fallback.
+- **Mac launcher**: `packaging/make_mac_launcher.sh` builds `kBook.app`
+  (this checkout's source + `.venv`, `python -m khervebook --recent`,
+  log in `~/Library/Logs/KherveBook.log`) into `~/Applications` and the
+  Desktop `APPS` folder beside kSheet / kSlide / kTeX. `--recent` opens
+  the newest existing file of the Open Recent list (`app.startup_file`);
+  a `.kbook` path argument wins over it.
 - **Version string** is derived at runtime in `_version.py` from
   `git rev-list --count HEAD` and `git rev-parse --short HEAD`,
   cached with `lru_cache`. Falls back to `_FALLBACK = "0.1.0"`

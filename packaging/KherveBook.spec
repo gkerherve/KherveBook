@@ -52,6 +52,10 @@ if _resolved:
 if os.path.isfile(_version_file):
     datas.append((_version_file, "khervebook"))
 
+# The kBook app mark (window / Dock icon), drawn by draw_icon.py.
+datas.append((os.path.join(_HERE, "..", "khervebook", "app_icon.png"),
+              "khervebook"))
+
 # The whole app package (some submodules are imported lazily inside
 # functions, e.g. plotcanvas / jscell — pull them all in explicitly).
 hiddenimports += collect_submodules("khervebook")

@@ -97,8 +97,30 @@ def main():
 
     from .style import apply_style
     apply_style(app)
+    # The application icon is also the macOS Dock / Windows taskbar icon
+    # (a launcher's python would otherwise show Python's own).
+    from .icons import app_icon
+    app.setWindowIcon(app_icon())
 
     from .mainwindow import MainWindow
     win = MainWindow()
     win.show()
+    target = startup_file(sys.argv[1:], win._recent_files())
+    if target:
+        win._open_path(target)
     sys.exit(app.exec_())
+
+
+def startup_file(args, recent):
+    """The notebook to open at launch: a ``.kbook`` path given on the
+    command line, else — with ``--recent`` (the desktop launcher's flag)
+    — the most recent notebook that still exists; otherwise None (the
+    welcome notebook)."""
+    import os
+    for arg in args:
+        if not arg.startswith("-") and arg.lower().endswith(".kbook") \
+                and os.path.isfile(arg):
+            return os.path.abspath(arg)
+    if "--recent" in args:
+        return next((p for p in recent if os.path.isfile(p)), None)
+    return None

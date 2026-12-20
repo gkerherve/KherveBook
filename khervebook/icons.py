@@ -12,6 +12,8 @@ the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
 """
 
+import os
+
 from PyQt5.QtCore import QRectF, Qt
 from PyQt5.QtGui import (QColor, QIcon, QPainter, QPainterPath, QPen,
                          QPixmap, QTransform)
@@ -183,7 +185,23 @@ def _paint_book(p: QPainter, box: QRectF):
     _stroke(p, path, "#000000", box, weight=0.055)
 
 
+#: The kBook app mark (Kherve family style: a steel open book on the slate
+#: tile, "kBook" beneath), drawn by ``packaging/draw_icon.py``.
+APP_ICON_PNG = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "app_icon.png")
+
+
 def _paint_kbook(size: int) -> QPixmap:
+    """The kBook mark at *size* px: the app_icon.png picture, or — should
+    it be missing — the older vector wordmark on the slate tile."""
+    image = QPixmap(APP_ICON_PNG)
+    if not image.isNull():
+        return image.scaled(size, size, Qt.KeepAspectRatio,
+                            Qt.SmoothTransformation)
+    return _paint_kbook_vector(size)
+
+
+def _paint_kbook_vector(size: int) -> QPixmap:
     """Draw the KherveBook mark on a rounded slate tile: the single-line
     'KBook' wordmark above a small open book, at every size."""
     pm = QPixmap(size, size)
@@ -201,9 +219,8 @@ def _paint_kbook(size: int) -> QPixmap:
 
 
 def app_icon() -> QIcon:
-    """Window/taskbar icon: the single-line 'KBook' wordmark on a
-    rounded slate tile, rendered at each standard size."""
+    """Window/taskbar/Dock icon: the kBook mark at each standard size."""
     ic = QIcon()
-    for size in (16, 24, 32, 48, 64, 128, 256):
+    for size in (16, 24, 32, 48, 64, 128, 256, 512):
         ic.addPixmap(_paint_kbook(size))
     return ic

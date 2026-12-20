@@ -36,7 +36,9 @@ from . import refcell                    # noqa: F401  (registers "ref")
 from . import slidecell                  # noqa: F401  (registers "slide")
 from . import cadcell                    # noqa: F401  (registers "cad")
 from . import samplecell                 # noqa: F401  (registers "samples")
+from . import calcell                    # noqa: F401  (registers "calendar")
 
+# v9: "calendar" (month / week / 5-day / 3-day calendar of entries).
 # v8: "samples" (sample register), "lab" (structured lab records),
 #     "ref" (references, KherveRef), "slide" (KherveSlide deck) and "cad"
 #     (KherveCAD design). A top-level "samples" object (a short-lived
@@ -45,7 +47,7 @@ from . import samplecell                 # noqa: F401  (registers "samples")
 # v6: "kfit" (a KherveFitting project shown as a plot / data table).
 # v5: "note" (rich text + pen) and "file" (attachments) cell types.
 # v4: cells gained "height" (v3: title/column, v2: collapsed).
-FORMAT_VERSION = 8
+FORMAT_VERSION = 9
 
 #: extension -> cell type for files dropped onto the notebook.
 DROP_TYPES = {
@@ -468,7 +470,8 @@ class NotebookWidget(QScrollArea):
                            ("References", "ref"),
                            ("KherveSlide Deck", "slide"),
                            ("KherveCAD Design", "cad"),
-                           ("Samples", "samples")):
+                           ("Samples", "samples"),
+                           ("Calendar", "calendar")):
             if key != cell.CELL_TYPE:
                 conv.addAction(label,
                                lambda k=key: self.convert_current(k))

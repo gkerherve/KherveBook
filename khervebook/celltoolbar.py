@@ -107,7 +107,8 @@ class CellToolBar(QToolBar):
                  "ref": self._build_ref,
                  "slide": self._build_slide,
                  "cad": self._build_cad,
-                 "samples": self._build_samples}.get(cell_type, self._build_code)
+                 "samples": self._build_samples,
+                 "calendar": self._build_calendar}.get(cell_type, self._build_code)
         build()
 
     # -- KFit (KherveFitting project) mode ------------------------------------
@@ -142,6 +143,29 @@ class CellToolBar(QToolBar):
         self._add("Delete Sample", "Delete the selected samples",
                   lambda: self._call("samples", "delete_selected"),
                   "mdi.delete-outline")
+
+    def _build_calendar(self):
+        self._add("Add Entry", "Add an entry on the selected day",
+                  lambda: self._call("calendar", "add_entry_dialog"),
+                  "mdi.calendar-plus")
+        self.addSeparator()
+        self._add("Previous", "Show the previous page",
+                  lambda: self._call("calendar", "go_prev"),
+                  "mdi.chevron-left")
+        self._add("Today", "Jump to today",
+                  lambda: self._call("calendar", "go_today"),
+                  "mdi.calendar-today")
+        self._add("Next", "Show the next page",
+                  lambda: self._call("calendar", "go_next"),
+                  "mdi.chevron-right")
+        self.addSeparator()
+        for key, label, ic in (("month", "Month", "mdi.calendar-month"),
+                               ("week", "Week", "mdi.calendar-week"),
+                               ("5day", "5 Days", "mdi.calendar-range"),
+                               ("3day", "3 Days", "mdi.view-column-outline")):
+            self._add(label, f"{label} view",
+                      lambda _=False, k=key: self._call("calendar",
+                                                        "set_view", k), ic)
 
     def _build_cad(self):
         self._add("Insert .kcad…", "Show a KherveCAD design in this cell",

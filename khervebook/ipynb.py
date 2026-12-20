@@ -201,6 +201,12 @@ def _display_body(t: str, src: str) -> str:
         return _ref_markdown(src)
     if t == "samples":
         return _samples_markdown(src)
+    if t == "calendar":
+        from . import calmodel
+        try:
+            return calmodel.to_markdown(json.loads(src))
+        except (ValueError, TypeError):
+            return "📅 Calendar"
     if t in ("slide", "cad"):
         what = "KherveSlide deck" if t == "slide" else "KherveCAD design"
         try:
@@ -249,7 +255,8 @@ def from_ipynb(text: str) -> list:
         kb = meta.get("khervebook") or {}
         if kb.get("type") in ("latex", "sheet", "note", "svg", "js",
                               "file", "ktex", "mol", "lab", "ref",
-                              "slide", "cad", "samples") and \
+                              "slide", "cad", "samples",
+                              "calendar") and \
                 "source" in kb:
             item = {"type": kb["type"], "source": kb["source"]}
         else:

@@ -259,6 +259,21 @@ into a new module and import.
                        emit `source_edited` (undo). A top-level `"samples"`
                        object in a .kbook / .ipynb metadata (the first,
                        panel-based form) loads as a Samples cell at the top.
+  - `calmodel.py`    — the Qt-free calendar: views (`month` = six weeks
+                       from the week holding the 1st, `week`, `5day`,
+                       `3day` — the short ones run from the shown date),
+                       `days_for`/`step`/`title_for`, entry normalising
+                       and sorting (all-day first, then by time),
+                       `to_markdown` agenda (ipynb export) and
+                       `summary_text` (AI).
+  - `calcell.py`     — `CalendarCell` ("calendar", Cell ▸ Add Calendar
+                       Cell, Ctrl+Shift+Y): a day box per date listing its
+                       entries as coloured chips (`_ChipDelegate`);
+                       double-click a day to add, an entry to edit/delete
+                       (`_EntryDialog`), drag an entry to another day to
+                       move it. Entry edits emit `source_edited` (undo);
+                       paging / view changes are saved but are not undo
+                       steps (`_last` is reset without a signal).
   - `labcell.py`     — `LabCell` ("lab"): a structured lab record after
                        kELN's blocks — **measurements** (table, mean ± sd
                        per all-numeric column, spreadsheet paste),
@@ -451,7 +466,7 @@ into a new module and import.
 
 `.kbook` is JSON: `{"format": "kbook", "version": 6, "cells":
 [{"type": "code"|"markdown"|"note"|"latex"|"sheet"|"svg"|"js"|"file"
-|"kfit"|"ktex"|"mol"|"lab"|"ref"|"slide"|"cad"|"samples", "source": "...", optional "title", "collapsed", "column",
+|"kfit"|"ktex"|"mol"|"lab"|"ref"|"slide"|"cad"|"samples"|"calendar", "source": "...", optional "title", "collapsed", "column",
 "width", "height"}]}`. A `kfit` cell's `source` is JSON
 `{"kbook_kfit":1,"file":{name,size,embed|path},"sheet":…,"view":
 "plot"|"data"}` — same storage as a file attachment. A `note`
@@ -478,7 +493,10 @@ drag-resize grips; a sheet's `height` sizes its grid). A sheet cell's `source` i
 "active": "<sheet name>"}` (the legacy single-grid `{"rows","cols",
 "data"}` still loads). When a cell gains new persisted properties,
 bump `FORMAT_VERSION` in `notebook.py` and keep `load_json` backward
-compatible. A `samples` cell's `source` is `{"kbook_samples":1,"prefix","digits",
+compatible. A `calendar` cell's `source` is `{"kbook_calendar":1,"view":"month"|"week"|
+"5day"|"3day","date","week_start":0..6,"entries":[{date, time ("HH:MM" or
+""), title, notes, color}]}` (format version 9).
+A `samples` cell's `source` is `{"kbook_samples":1,"prefix","digits",
 "items":[{id, name, composition, batch, location, made, status,
 parents[], notes}]}` (format version 8, with the `lab`, `ref`, `slide`
 and `cad` cells; a legacy top-level `"samples"` object still loads, as

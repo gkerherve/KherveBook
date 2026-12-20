@@ -278,6 +278,9 @@ class MainWindow(QMainWindow):
         c.addAction(self._act("Add Sam&ples Cell", "Ctrl+Shift+K",
                               lambda: self.notebook.add_cell_below(
                                   "samples")))
+        c.addAction(self._act("Add Calendar Cell", "Ctrl+Shift+Y",
+                              lambda: self.notebook.add_cell_below(
+                                  "calendar")))
         c.addAction(self._act("Add Re&ferences Cell", None,
                               lambda: self.notebook.add_cell_below("ref")))
         lab = c.addMenu("Add Lab &Record")
@@ -412,7 +415,8 @@ class MainWindow(QMainWindow):
                   ("KFit", "kfit"), ("KherveTeX Doc", "ktex"),
                   ("Molecule", "mol"), ("Lab", "lab"),
                   ("References", "ref"), ("Slides", "slide"),
-                  ("CAD", "cad"), ("Samples", "samples")]
+                  ("CAD", "cad"), ("Samples", "samples"),
+                  ("Calendar", "calendar")]
 
     def _build_toolbar(self):
         """Jupyter-style main toolbar: file/cell ops, run, cell type."""

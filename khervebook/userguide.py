@@ -163,6 +163,14 @@ Markdown cell and it becomes a link to the row; the <i>Used in</i> column
 lists every cell that names the sample. In code,
 <code>ksample("S-0001")</code> returns that sample and <code>ksample()</code>
 a table of all of them.</p>
+<p><b>Calendar.</b> Cell &rarr; Add Calendar Cell ({_kbd("Ctrl+Shift+Y")})
+adds a calendar with four views: <b>Month</b>, <b>Week</b>, <b>5 Days</b>
+and <b>3 Days</b> (the last two start from the selected day). Double-click
+a day to add an entry &mdash; a title, an optional time, notes and a
+colour; double-click an entry to edit or delete it, drag it to another day
+to move it, and right-click for Duplicate. <b>&lsaquo; Today &rsaquo;</b>
+pages through the calendar; click a day's number to select it. Entry edits
+undo with {_kbd("Ctrl+Z")}.</p>
 <p><b>Lab records.</b> Cell &rarr; Add Lab Record adds a structured record:
 <b>Measurements</b> (a table with mean &plusmn; sd of each numeric column;
 paste straight from a spreadsheet), <b>Protocol Steps</b> (ticking a step
@@ -234,6 +242,8 @@ typing in a cell, the same keys undo text edits inside that editor first.</p>
     <td>{_kbd("Ctrl+S")}</td><td>Save</td></tr>
 <tr><td>{_kbd("Ctrl+Shift+K")}</td><td>Add samples cell</td>
     <td>{_kbd("Ctrl+Shift+A")}</td><td>AI assistant</td></tr>
+<tr><td>{_kbd("Ctrl+Shift+Y")}</td><td>Add calendar cell</td>
+    <td></td><td></td></tr>
 </table>
 ''')}
 

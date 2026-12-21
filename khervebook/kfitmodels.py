@@ -94,6 +94,10 @@ def _skewed_voigt_profile(x, center, amplitude, sigma, gamma, skew):
                         sigma=sigma, gamma=gamma, skew=skew)
 
 
+# np.trapz was removed in NumPy 2.4; trapezoid exists since 2.0.
+_trapezoid = getattr(np, "trapezoid", None) or np.trapz
+
+
 def _area_normalised(x, shape, area):
     """Scale a unit-amplitude *shape* so its integral over *x* is *area*.
 
@@ -102,7 +106,7 @@ def _area_normalised(x, shape, area):
     same here or the heights come out different.
     """
     order = np.argsort(x)
-    unit = abs(np.trapz(shape[order], x[order]))
+    unit = abs(_trapezoid(shape[order], x[order]))
     return (area / unit) * shape if unit else np.zeros_like(shape)
 
 
